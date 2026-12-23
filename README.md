@@ -1,97 +1,70 @@
 # fewtests
 
-**Test all your options with very few tests.**
+**Find the options that break your program, with very few tests.**
 
-Some bugs appear only when 2 or 3 options are used together.
+![20 options, on or off: 1,048,576 cases to try everything, or 8 tests with fewtests](images/few-tests.svg)
 
-You cannot try everything: 20 on/off options make over a million cases.
+Some bugs appear only when 2 options are used together.
 
-fewtests gives you a short list of tests, with **every mix of 2 options** in it.
+fewtests tries **every mix of 2 options**, with very few tests.
 
-When a test fails, it finds the options that cause the bug.
+When a test fails, it names the options that cause the bug.
 
-| On/off options | All the cases | Every mix of 2 | Every mix of 3 |
-|---|---|---|---|
-| 10 | 1,024 | **6** tests | **12** tests |
-| 20 | over 1 million | **8** tests | **18** tests |
-| 40 | over 1 trillion | **9** tests | **24** tests |
-| 100 | a 31-digit number | **10** tests | **33** tests |
+## Made for AI agents
 
-## Try it in one minute
+You ask, and your agent does the rest:
 
-1. Install [Python](https://www.python.org/downloads/) if you do not have it.
-2. [Download fewtests.zip](https://github.com/Ossama-MOUSTAFA/fewtests/releases/latest/download/fewtests.zip) and unzip it.
-3. In its folder, type this line:
+![You: find the options that break my program. Your agent: 10 tests instead of 896, 2 bugs found](images/agent.svg)
 
-```
-python fewtests.py examples/demo.txt --mix 2 --run "python examples/demo.py"
-```
+These are the real numbers of the [demo program](examples/demo.py).
 
-On Mac and Linux, write `python3`, both times.
+## Give it to your agent
 
-The demo is a small program with 10 options and two bugs.
-
-With 9 tests, fewtests finds both bugs, and the options that cause them:
+**Claude Code:** type this line in Claude.
 
 ```
-test 2 of 9: FAILS. It only needs: cache=off, threads=on
-test 5 of 9: FAILS. It only needs: database=postgres, https=on, compress=on
+/plugin install fewtests --marketplace Ossama-MOUSTAFA/fewtests
 ```
 
-## Use it for your program
-
-**1. Write your options in a file**, for example `options.txt`.
-
-One option per line, with the usual value first:
+**Codex:** type these two lines in a terminal.
 
 ```
-browser:   chrome, firefox, safari
-language:  english, french
-dark_mode: off, on
-login:     yes, no
+codex plugin marketplace add Ossama-MOUSTAFA/fewtests
+codex plugin add fewtests@fewtests
 ```
 
-**2. Ask for your tests.**
+**Cursor, Copilot, Gemini and others:** type this line in a terminal.
 
 ```
-python fewtests.py options.txt --mix 2
+npx skills add Ossama-MOUSTAFA/fewtests
 ```
 
-You get 6 tests instead of 24. Each line is one test to do:
+Then start a new chat, and ask with your own words. For example:
 
-```
-browser,language,dark_mode,login
-chrome,english,off,yes
-safari,english,on,no
-firefox,french,on,yes
-safari,french,off,yes
-chrome,french,on,no
-firefox,english,off,no
-```
+- "Find the options that break this program when they are used together."
+- "Make our CI matrix shorter, with every pair still tested."
 
-Take any two values, like `safari` and `french`: a test has them together.
+## How it works
 
-**3. Or let fewtests do the tests**, with your own command.
+![1. Your options. 2. Few tests: 6 instead of 24, and test 4 fails. 3. The cause: Safari and French together](images/how-it-works.svg)
 
-```
-python fewtests.py options.txt --mix 2 --run ./test.sh
-```
+**Why are 6 tests enough?** Because one test tries many pairs at the same time.
 
-It runs `./test.sh chrome english off yes`, then the next test, and so on.
+Take any two values: a test has them together. Here are three examples:
 
-When your command ends with an error, the test fails.
-
-On Windows, write `.\test.bat`.
+![The 6 tests, with three pairs marked: English and dark, Safari and French, Firefox and no login](images/pairs.svg)
 
 ## Good to know
 
-- **More safety:** `--mix 3` tests every mix of 3 options.
-- **Two values cannot go together?** Add `never: browser=safari, dark_mode=on`
-- **Nothing is forgotten:** fewtests counts all the mixes before it answers.
+- **Nothing is forgotten:** fewtests counts all the mixes before it starts.
+- **More safety:** it can also try every mix of 3 options, or more.
+- **Easy to install:** it only needs [Python](https://www.python.org/downloads/), 3.8 or later.
 - **Private:** it works without Internet, and sends nothing.
 - **Free:** it is open source.
 
-To know more, read [the manual](MANUAL.md).
+## Without an agent
+
+You can also use it by hand: [the manual](MANUAL.md) shows how, in one minute.
 
 ## About
 
@@ -101,6 +74,6 @@ Its shortest lists come from a [public table](https://coveringarraytools.org/).
 
 People compete there to find shorter ones: 23 of the 131 lists are mine.
 
-[This file](lists/CREDITS.csv) names all the authors.
+[This file](skills/test-option-combinations/scripts/lists/CREDITS.csv) names all the authors.
 
 A question or a problem? [Write to me here](https://github.com/Ossama-MOUSTAFA/fewtests/issues).

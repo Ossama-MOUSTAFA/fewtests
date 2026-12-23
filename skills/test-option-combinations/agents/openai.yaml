@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test option combinations"
+  short_description: "Find the options that break your program, with very few tests"
+  default_prompt: "Find the options that break this program when they are used together."

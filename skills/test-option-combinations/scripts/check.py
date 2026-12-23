@@ -6,14 +6,21 @@
 It shares no code with fewtests.py, on purpose: a mistake in one is not repeated in the other.
 Exit code: 0 if the plan is complete, 1 if a mix is missing or a test is not allowed, 2 if a file cannot be read.
 """
-import argparse, csv, re, sys
+import argparse, csv, json, re, sys
+
+
+def data(path):
+    """What a file holds. The name - is the standard input."""
+    if str(path) == '-':
+        return sys.stdin.buffer.read()
+    with open(path, 'rb') as f:
+        return f.read()
 
 
 def text(path):
     """The text of a file. Some versions of PowerShell write UTF-16."""
-    with open(path, 'rb') as f:
-        data = f.read()
-    return data.decode('utf-16') if data.startswith((b'\xff\xfe', b'\xfe\xff')) else data.decode('utf-8-sig')
+    d = data(path)
+    return d.decode('utf-16') if d.startswith((b'\xff\xfe', b'\xfe\xff')) else d.decode('utf-8-sig')
 
 
 def read_options(path):
@@ -84,18 +91,38 @@ def count(options, never, tests, size, tell=lambda s: None):
     return total, impossible, missing, wrong
 
 
-if __name__ == '__main__':
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('options'); p.add_argument('plan', help='the tests, as a CSV file'); p.add_argument('--mix', type=int, default=3, help='size of the mixes (default: 3)')
-    a = p.parse_args(); sys.stdout.reconfigure(errors='backslashreplace')       # some Windows consoles cannot show every letter
+def report(options, never, plan, size):
+    """Counts the mixes in a file of tests and prints the result. Returns the exit code. The file is a table (CSV), or a list of objects (JSON)."""
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(errors='backslashreplace')                       # some Windows consoles cannot show every letter
     try:
-        options, never = read_options(a.options); tests = [{o: v for o, v in r.items() if o in options} for r in csv.DictReader(text(a.plan).splitlines())]
-    except (OSError, ValueError, KeyError, AttributeError) as e:
-        print(f'check: cannot read these files: {type(e).__name__} {e}', file=sys.stderr); sys.exit(2)
-    total, impossible, missing, wrong = count(options, never, tests, a.mix)
-    print(f'{len(tests)} tests, {len(options)} options, {total:,} mixes of {a.mix}: {impossible:,} can never happen, {len(missing):,} missing.')
+        body = text(plan)
+        if body.lstrip()[:1] == '[':
+            rows = [{o: v if isinstance(v, str) else json.dumps(v) for o, v in r.items()} for r in json.loads(body)]; names = {o for r in rows for o in r}
+        else:
+            table = csv.DictReader(body.splitlines()); rows = list(table); names = table.fieldnames or ()
+        lack = [o for o in options if o not in names]; tests = [{o: v for o, v in r.items() if o in options} for r in rows]
+    except (OSError, ValueError, AttributeError) as e:
+        print(f'check: cannot read {plan}: {e}', file=sys.stderr); return 2
+    if lack:
+        print(f'check: {plan} says nothing about: {", ".join(lack)}. In a table (CSV), the first line must name the options', file=sys.stderr); return 2
+    total, impossible, missing, wrong = count(options, never, tests, size); size = min(size, len(options))
+    print(f'{len(tests)} tests, {len(options)} options, {total:,} mixes of {size}: {impossible:,} can never happen, {len(missing):,} missing.')
     for m in missing[:10]:
         print('  missing:', ', '.join(f'{o}={v}' for o, v in m.items()))
+    if len(missing) > 10:
+        print('  ...')
     if wrong:
         print('  tests that are not allowed:', ', '.join(map(str, wrong[:20])))
-    sys.exit(bool(missing or wrong))
+    return int(bool(missing or wrong))
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('options'); p.add_argument('plan', help='the tests, as a CSV or a JSON file'); p.add_argument('--mix', type=int, default=3, help='size of the mixes (default: 3)')
+    a = p.parse_args()
+    try:
+        options, never = read_options(a.options)
+    except (OSError, ValueError, KeyError, AttributeError) as e:
+        print(f'check: cannot read {a.options}: {type(e).__name__} {e}', file=sys.stderr); sys.exit(2)
+    sys.exit(report(options, never, a.plan, a.mix))

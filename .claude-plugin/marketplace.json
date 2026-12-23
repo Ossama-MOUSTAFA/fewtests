@@ -1,0 +1,14 @@
+{
+  "name": "fewtests",
+  "description": "Find the options that break your program, with very few tests.",
+  "owner": {
+    "name": "Ossama Moustafa"
+  },
+  "plugins": [
+    {
+      "name": "fewtests",
+      "source": "./",
+      "category": "testing"
+    }
+  ]
+}

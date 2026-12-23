@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="315" viewBox="0 0 640 336" role="img" aria-label="The 6 tests, one per line. Three examples of pairs are marked: English + dark mode in test 2, Safari + French in test 4, Firefox + no login in test 6." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>The 6 tests, one per line. Three examples of pairs are marked: English + dark mode in test 2, Safari + French in test 4, Firefox + no login in test 6.</title>
+<rect x="1" y="1" width="638" height="334" rx="16" fill="#ffffff" stroke="#dfe3e8" stroke-width="1.5"/>
+<text x="22" y="44" font-size="19" font-weight="600" fill="#666666"></text>
+<text x="58" y="44" font-size="19" font-weight="600" fill="#666666">Browser</text>
+<text x="151" y="44" font-size="19" font-weight="600" fill="#666666">Language</text>
+<text x="248" y="44" font-size="19" font-weight="600" fill="#666666">Dark mode</text>
+<text x="362" y="44" font-size="19" font-weight="600" fill="#666666">Login</text>
+<path d="M20 62 H426" stroke="#dfe3e8" stroke-width="1.5"/>
+<text x="22" y="91" font-size="19" fill="#666666">1</text>
+<text x="58" y="91" font-size="20" fill="#191919">Chrome</text>
+<text x="151" y="91" font-size="20" fill="#191919">English</text>
+<text x="248" y="91" font-size="20" fill="#191919">off</text>
+<text x="362" y="91" font-size="20" fill="#191919">yes</text>
+<path d="M20 105 H426" stroke="#dfe3e8" stroke-width="1.5"/>
+<text x="22" y="134" font-size="19" fill="#666666">2</text>
+<text x="58" y="134" font-size="20" fill="#191919">Safari</text>
+<rect x="142" y="110" width="93" height="33" rx="8" fill="#e3effc" stroke="#257de0" stroke-width="2.5"/>
+<text x="151" y="134" font-size="20" font-weight="600" fill="#191919">English</text>
+<rect x="239" y="110" width="101" height="33" rx="8" fill="#e3effc" stroke="#257de0" stroke-width="2.5"/>
+<text x="248" y="134" font-size="20" font-weight="600" fill="#191919">on</text>
+<text x="362" y="134" font-size="20" fill="#191919">no</text>
+<path d="M434 126.5 H450" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="458" y="133" font-size="18" font-weight="600" fill="#191919">English + dark</text>
+<path d="M20 148 H426" stroke="#dfe3e8" stroke-width="1.5"/>
+<text x="22" y="177" font-size="19" fill="#666666">3</text>
+<text x="58" y="177" font-size="20" fill="#191919">Firefox</text>
+<text x="151" y="177" font-size="20" fill="#191919">French</text>
+<text x="248" y="177" font-size="20" fill="#191919">on</text>
+<text x="362" y="177" font-size="20" fill="#191919">yes</text>
+<path d="M20 191 H426" stroke="#dfe3e8" stroke-width="1.5"/>
+<text x="22" y="220" font-size="19" fill="#666666">4</text>
+<rect x="49" y="196" width="89" height="33" rx="8" fill="#fdeadf" stroke="#f47230" stroke-width="2.5"/>
+<text x="58" y="220" font-size="20" font-weight="600" fill="#191919">Safari</text>
+<rect x="142" y="196" width="93" height="33" rx="8" fill="#fdeadf" stroke="#f47230" stroke-width="2.5"/>
+<text x="151" y="220" font-size="20" font-weight="600" fill="#191919">French</text>
+<text x="248" y="220" font-size="20" fill="#191919">off</text>
+<text x="362" y="220" font-size="20" fill="#191919">yes</text>
+<path d="M434 212.5 H450" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<text x="458" y="219" font-size="18" font-weight="600" fill="#191919">Safari + French</text>
+<path d="M20 234 H426" stroke="#dfe3e8" stroke-width="1.5"/>
+<text x="22" y="263" font-size="19" fill="#666666">5</text>
+<text x="58" y="263" font-size="20" fill="#191919">Chrome</text>
+<text x="151" y="263" font-size="20" fill="#191919">French</text>
+<text x="248" y="263" font-size="20" fill="#191919">on</text>
+<text x="362" y="263" font-size="20" fill="#191919">no</text>
+<path d="M20 277 H426" stroke="#dfe3e8" stroke-width="1.5"/>
+<text x="22" y="306" font-size="19" fill="#666666">6</text>
+<rect x="49" y="282" width="89" height="33" rx="8" fill="#dcf6f0" stroke="#00b894" stroke-width="2.5"/>
+<text x="58" y="306" font-size="20" font-weight="600" fill="#191919">Firefox</text>
+<text x="151" y="306" font-size="20" fill="#191919">English</text>
+<text x="248" y="306" font-size="20" fill="#191919">off</text>
+<rect x="353" y="282" width="63" height="33" rx="8" fill="#dcf6f0" stroke="#00b894" stroke-width="2.5"/>
+<text x="362" y="306" font-size="20" font-weight="600" fill="#191919">no</text>
+<path d="M434 298.5 H450" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+<text x="458" y="305" font-size="18" font-weight="600" fill="#191919">Firefox + no login</text>
+</svg>

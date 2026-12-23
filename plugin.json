@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fewtests",
+  "version": "0.2",
+  "description": "Find the options that break your program, with very few tests.",
+  "author": {
+    "name": "Ossama Moustafa",
+    "url": "https://github.com/Ossama-MOUSTAFA"
+  },
+  "homepage": "https://github.com/Ossama-MOUSTAFA/fewtests",
+  "repository": "https://github.com/Ossama-MOUSTAFA/fewtests",
+  "license": "MIT",
+  "keywords": ["testing", "combinatorial-testing", "pairwise-testing", "covering-arrays", "configuration", "ci-matrix"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "fewtests",
+        "shortDescription": "Find the options that break your program",
+        "longDescription": "Some bugs appear only when 2 or 3 options are used together. fewtests makes a short list of tests with every mix of options in it, runs them, and finds the options that cause each bug.",
+        "developerName": "Ossama Moustafa",
+        "category": "Developer Tools",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://github.com/Ossama-MOUSTAFA/fewtests",
+        "defaultPrompt": [
+          "Find the options that break this program when they are used together.",
+          "Make our CI matrix shorter, with every pair still tested."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="421" viewBox="0 0 640 450" role="img" aria-label="1. Your options: browser, language, dark mode, login. 2. Few tests: 6 instead of 24. Test 4 fails. 3. The cause: Safari and French together." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>1. Your options: browser, language, dark mode, login. 2. Few tests: 6 instead of 24. Test 4 fails. 3. The cause: Safari and French together.</title>
+<rect x="1" y="1" width="638" height="448" rx="16" fill="#ffffff" stroke="#dfe3e8" stroke-width="1.5"/>
+<rect x="14" y="14" width="612" height="150" rx="12" fill="#f4f5f7"/>
+<circle cx="46" cy="52" r="19" fill="#257de0"/>
+<text x="46" y="59" font-size="21" font-weight="600" fill="#ffffff" text-anchor="middle">1</text>
+<text x="78" y="59" font-size="23" font-weight="600" fill="#191919">Your options</text>
+<text x="262" y="50" font-size="20" fill="#666666">Browser</text>
+<text x="372" y="50" font-size="20" fill="#191919">Chrome, Firefox, Safari</text>
+<text x="262" y="81" font-size="20" fill="#666666">Language</text>
+<text x="372" y="81" font-size="20" fill="#191919">English, French</text>
+<text x="262" y="112" font-size="20" fill="#666666">Dark mode</text>
+<text x="372" y="112" font-size="20" fill="#191919">off, on</text>
+<text x="262" y="143" font-size="20" fill="#666666">Login</text>
+<text x="372" y="143" font-size="20" fill="#191919">yes, no</text>
+<path d="M320 170 V193 M312 185 L320 193 L328 185" fill="none" stroke="#666666" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="202" width="612" height="108" rx="12" fill="#f4f5f7"/>
+<circle cx="46" cy="244" r="19" fill="#257de0"/>
+<text x="46" y="251" font-size="21" font-weight="600" fill="#ffffff" text-anchor="middle">2</text>
+<text x="78" y="251" font-size="23" font-weight="600" fill="#191919">Few tests</text>
+<text x="78" y="278" font-size="20" fill="#666666">6 instead of 24</text>
+<rect x="262" y="224" width="48" height="48" rx="10" fill="#0aac23"/>
+<path d="M-9 1 L-3 7 L9 -7" transform="translate(286 248) scale(1.15)" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="286" y="297" font-size="19" fill="#666666" text-anchor="middle">1</text>
+<rect x="321" y="224" width="48" height="48" rx="10" fill="#0aac23"/>
+<path d="M-9 1 L-3 7 L9 -7" transform="translate(345 248) scale(1.15)" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="345" y="297" font-size="19" fill="#666666" text-anchor="middle">2</text>
+<rect x="380" y="224" width="48" height="48" rx="10" fill="#0aac23"/>
+<path d="M-9 1 L-3 7 L9 -7" transform="translate(404 248) scale(1.15)" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="297" font-size="19" fill="#666666" text-anchor="middle">3</text>
+<rect x="439" y="224" width="48" height="48" rx="10" fill="#dc3c3d"/>
+<path d="M-7 -7 L7 7 M7 -7 L-7 7" transform="translate(463 248) scale(1.15)" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="463" y="297" font-size="19" fill="#666666" text-anchor="middle">4</text>
+<rect x="498" y="224" width="48" height="48" rx="10" fill="#0aac23"/>
+<path d="M-9 1 L-3 7 L9 -7" transform="translate(522 248) scale(1.15)" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="522" y="297" font-size="19" fill="#666666" text-anchor="middle">5</text>
+<rect x="557" y="224" width="48" height="48" rx="10" fill="#0aac23"/>
+<path d="M-9 1 L-3 7 L9 -7" transform="translate(581 248) scale(1.15)" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="581" y="297" font-size="19" fill="#666666" text-anchor="middle">6</text>
+<path d="M320 316 V339 M312 331 L320 339 L328 331" fill="none" stroke="#666666" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="348" width="612" height="88" rx="12" fill="#f4f5f7"/>
+<circle cx="46" cy="392" r="19" fill="#257de0"/>
+<text x="46" y="399" font-size="21" font-weight="600" fill="#ffffff" text-anchor="middle">3</text>
+<text x="78" y="399" font-size="23" font-weight="600" fill="#191919">The cause</text>
+<rect x="262" y="366" width="343" height="52" rx="12" fill="#fdeeee" stroke="#dc3c3d" stroke-width="2"/>
+<path d="M-7 -7 L7 7 M7 -7 L-7 7" transform="translate(290 392) scale(1)" fill="none" stroke="#dc3c3d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="316" y="401" font-size="25" font-weight="600" fill="#191919">Safari + French</text>
+</svg>

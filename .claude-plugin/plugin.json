@@ -1,0 +1,13 @@
+{
+  "name": "fewtests",
+  "version": "0.2",
+  "description": "Find the options that break your program, with very few tests.",
+  "author": {
+    "name": "Ossama Moustafa",
+    "url": "https://github.com/Ossama-MOUSTAFA"
+  },
+  "homepage": "https://github.com/Ossama-MOUSTAFA/fewtests",
+  "repository": "https://github.com/Ossama-MOUSTAFA/fewtests",
+  "license": "MIT",
+  "keywords": ["testing", "combinatorial-testing", "pairwise-testing", "covering-arrays", "configuration", "ci-matrix"]
+}

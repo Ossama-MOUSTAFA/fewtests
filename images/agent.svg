@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="367" viewBox="0 0 640 392" role="img" aria-label="You ask your agent: find the options that break my program. It answers: 10 tests instead of 896, 2 bugs found: cache off with threads on, and postgres with https and compress." font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>You ask your agent: find the options that break my program. It answers: 10 tests instead of 896, 2 bugs found: cache off with threads on, and postgres with https and compress.</title>
+<rect x="1" y="1" width="638" height="390" rx="16" fill="#ffffff" stroke="#dfe3e8" stroke-width="1.5"/>
+<text x="616" y="42" font-size="19" font-weight="600" fill="#666666" text-anchor="end">You</text>
+<rect x="250" y="54" width="368" height="86" rx="18" fill="#257de0"/>
+<text x="272" y="90" font-size="23" fill="#ffffff">Find the options that break</text>
+<text x="272" y="120" font-size="23" fill="#ffffff">my program.</text>
+<text x="24" y="170" font-size="19" font-weight="600" fill="#666666">Your agent</text>
+<rect x="22" y="182" width="470" height="190" rx="18" fill="#f4f5f7"/>
+<text x="44" y="219" font-size="23" fill="#191919">10 tests instead of 896.</text>
+<text x="44" y="251" font-size="23" fill="#191919">2 bugs found:</text>
+<rect x="44" y="266" width="426" height="40" rx="10" fill="#ffffff" stroke="#dc3c3d" stroke-width="2"/>
+<path d="M-7 -7 L7 7 M7 -7 L-7 7" transform="translate(66 286) scale(0.85)" fill="none" stroke="#dc3c3d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88" y="293" font-size="22" font-weight="600" fill="#191919">cache off + threads on</text>
+<rect x="44" y="314" width="426" height="40" rx="10" fill="#ffffff" stroke="#dc3c3d" stroke-width="2"/>
+<path d="M-7 -7 L7 7 M7 -7 L-7 7" transform="translate(66 334) scale(0.85)" fill="none" stroke="#dc3c3d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="88" y="341" font-size="22" font-weight="600" fill="#191919">postgres + https + compress</text>
+</svg>

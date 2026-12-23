@@ -1,0 +1,20 @@
+{
+  "name": "fewtests",
+  "interface": {
+    "displayName": "fewtests"
+  },
+  "plugins": [
+    {
+      "name": "fewtests",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -2,14 +2,69 @@
 
 New here? Start with [the short page](README.md).
 
+- [Try it in one minute](#try-it-in-one-minute)
+- [Use it for your program](#use-it-for-your-program)
 - [Your options file](#your-options-file)
 - [The commands](#the-commands)
 - [Run the tests](#run-the-tests)
 - [Mixes of 2, 3 or more?](#mixes-of-2-3-or-more)
 - [Is every mix really there?](#is-every-mix-really-there)
+- [For AI agents](#for-ai-agents)
 - [Limits](#limits)
 - [Where the lists come from](#where-the-lists-come-from)
 - [Licence](#licence)
+
+## Try it in one minute
+
+1. Install [Python](https://www.python.org/downloads/) if you do not have it.
+2. [Download fewtests.zip](https://github.com/Ossama-MOUSTAFA/fewtests/releases/latest/download/fewtests.zip) and unzip it.
+3. In its folder, type this line:
+
+```
+python fewtests.py examples/demo.txt --mix 2 --run "python examples/demo.py"
+```
+
+On Mac and Linux, write `python3`, both times.
+
+The demo is a small program with 10 options and two bugs.
+
+With 10 tests, fewtests finds both bugs, and the options that cause them:
+
+```
+test 2 of 10: FAILS. It only needs: cache=off, threads=on
+test 4 of 10: FAILS. It only needs: database=postgres, https=on, compress=on
+```
+
+## Use it for your program
+
+**1. Write your options in a file**, for example `options.txt`.
+
+One option per line, with the usual value first:
+
+```
+browser:   chrome, firefox, safari
+language:  english, french
+dark_mode: off, on
+login:     yes, no
+```
+
+**2. Ask for your tests.** Each line of the answer is one test to do.
+
+```
+python fewtests.py options.txt --mix 2
+```
+
+**3. Or let fewtests do the tests**, with your own command.
+
+```
+python fewtests.py options.txt --mix 2 --run ./test.sh
+```
+
+It runs `./test.sh chrome english off yes`, then the next test, and so on.
+
+When your command ends with an error, the test fails.
+
+On Windows, write `.\test.bat`.
 
 ## Your options file
 
@@ -43,17 +98,19 @@ There is a full example in `examples/configure.txt`.
 ## The commands
 
 ```
-python fewtests.py options.txt                    every mix of 3 options
-python fewtests.py options.txt --mix 2            every mix of 2 options
-python fewtests.py options.txt --out tests.csv    writes the tests in a file
-python fewtests.py options.txt --args             only the values
-python fewtests.py options.txt --json             for another program
-python fewtests.py options.txt --run ./test.sh    runs the tests
+python fewtests.py options.txt                     every mix of 3 options
+python fewtests.py options.txt --mix 2             every mix of 2 options
+python fewtests.py options.txt --out tests.csv     writes the tests in a file
+python fewtests.py options.txt --args              only the values
+python fewtests.py options.txt --json              for another program
+python fewtests.py options.txt --run ./test.sh     runs the tests
+python fewtests.py options.txt --check tests.csv   checks your own list
 ```
 
 - Bigger mixes work too, for example `--mix 4`.
 - The same options always give the same tests.
-- The first tests hold the most pairs of values, so bugs show early.
+- The first test is your usual settings, unless a `never:` line forbids them.
+- The next ones hold the most pairs of values, so bugs show early.
 
 ## Run the tests
 
@@ -68,7 +125,8 @@ The values come in the order of your file.
 
 **Good to know:**
 
-- On Windows, it can be a `.bat` file: `--run .\test.bat`.
+- `--timeout 60` stops a test after 60 seconds, and counts it as a failure.
+- On Windows, your command can be a `.bat` file: `--run .\test.bat`.
 - An empty value is left out.
 - A value with a space becomes several words.
 - To keep it in one piece, write it with quotes, like `"light blue"`.
@@ -82,6 +140,10 @@ The line `to see it again` gives you the command to type.
 One bug can hide another: correct them, then run the tests again.
 
 ## Mixes of 2, 3 or more?
+
+A mix of 2 is two values together. Here are three of them, in a list of 6 tests:
+
+![The 6 tests, with three pairs marked: English and dark, Safari and French, Firefox and no login](images/pairs.svg)
 
 - **Start with 2:** it is quick.
 - **Use 3** when your program must be solid.
@@ -113,19 +175,40 @@ Yes: fewtests counts all of them before it gives you the tests.
 
 The count is made by `check.py`, which shares no code with the rest.
 
-Use it on any list of tests, even one that you changed by hand:
+Use it on any list of tests, even one that you wrote by hand:
 
 ```
-python check.py options.txt tests.csv --mix 3
+python fewtests.py options.txt --check tests.csv --mix 3
 ```
+
+It names the mixes that are missing.
+
+Your list is a table whose first line names the options (CSV), or a list in JSON.
 
 A big list that is already known can take minutes or hours to count.
 
 fewtests then says so: the full count was made when the list was added.
 
-**And fewtests itself?** `python test_fewtests.py` tests it in half a minute.
+**And fewtests itself?** `python test_fewtests.py` tests it in about a minute.
 
 GitHub does it on Windows, Linux and macOS, with Python 3.8, 3.11 and 3.15.
+
+## For AI agents
+
+fewtests is a skill: a folder that tells an agent when and how to use the tool.
+
+It is in [this folder](skills/test-option-combinations/SKILL.md), and any agent that reads skills can use it.
+
+- Put this folder where your agent keeps its skills.
+- Or install it with one of the lines of [the short page](README.md#give-it-to-your-agent).
+- Your agent needs a terminal, and Python.
+- The line with `npx` uses an installer made by [Vercel](https://github.com/vercel-labs/skills), and it needs Node.
+
+`--json` with `--run` gives a report that an agent reads easily.
+
+For each failure, it holds the options that matter, the command and the last lines.
+
+The exit code is 0 when all is well, 1 when a test fails, and 2 for a mistake.
 
 ## Limits
 
@@ -171,7 +254,7 @@ Christopher Smolen keeps this table (doi:10.5281/zenodo.24168008).
 - 23 of the 131 lists are mine, all for mixes of 6 and 7.
 - Others come from Christopher Smolen, Charles Colbourn and Gerzson Kéri.
 - Others come from Pengfei Lian, Tianqi Tang, Bai XunDi and more people.
-- `lists/CREDITS.csv` names the authors of each list.
+- [CREDITS.csv](skills/test-option-combinations/scripts/lists/CREDITS.csv) names the authors of each list.
 - fewtests prints their names with your tests.
 
 **The methods:**
@@ -183,5 +266,5 @@ Christopher Smolen keeps this table (doi:10.5281/zenodo.24168008).
 ## Licence
 
 - The program is under the [MIT licence](LICENSE).
-- The lists are under [CC BY 4.0](lists/LICENSE.txt).
+- The lists are under [CC BY 4.0](skills/test-option-combinations/scripts/lists/LICENSE.txt).
 - If you use a list elsewhere, name its authors.
