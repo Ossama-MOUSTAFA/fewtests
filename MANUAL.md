@@ -21,13 +21,16 @@ debug
 never:    http2=on, ssl=none
 ```
 
-- One option per line, then its values. **The first value is the usual one.**
+- Write one option per line, then its values.
+- **The first value is the usual one.**
 - A name alone, like `debug`, means `off, on`.
-- `never:` names values that cannot go together. Write as many of these lines as you need.
+- `never:` names values that cannot go together.
+- Write as many `never:` lines as you need.
 - `never: http2=on, ssl!=openssl` means that http2 only works with openssl.
 
-**Your options are words of a command?** Write these words as values, with `|` between them. A value can be empty. There is a full example in
-`examples/configure.txt`.
+**Your options are words of a command?**
+
+Write these words as values, with `|` between them. A value can be empty.
 
 ```
 ssl:      --with-openssl | --with-gnutls | --without-ssl
@@ -35,90 +38,150 @@ debug:    | --enable-debug
 folder:   --prefix=/tmp/try
 ```
 
+There is a full example in `examples/configure.txt`.
+
 ## The commands
 
 ```
-python fewtests.py options.txt                     every mix of 3 options, as a table (CSV)
-python fewtests.py options.txt --mix 2             every mix of 2 options. 4, 5 and more work too
-python fewtests.py options.txt --out tests.csv     writes the tests in a file
-python fewtests.py options.txt --args              only the values, ready for a command line
-python fewtests.py options.txt --json              for another program
-python fewtests.py options.txt --run ./test.sh     runs the tests
+python fewtests.py options.txt                    every mix of 3 options
+python fewtests.py options.txt --mix 2            every mix of 2 options
+python fewtests.py options.txt --out tests.csv    writes the tests in a file
+python fewtests.py options.txt --args             only the values
+python fewtests.py options.txt --json             for another program
+python fewtests.py options.txt --run ./test.sh    runs the tests
 ```
 
-The same options always give the same tests. The first tests hold as many pairs of values as possible, so that bugs show early.
+- Bigger mixes work too, for example `--mix 4`.
+- The same options always give the same tests.
+- The first tests hold the most pairs of values, so bugs show early.
 
 ## Run the tests
 
-For each test, fewtests runs your command with the values after it, in the order of your file. Your command must:
+For each test, fewtests runs your command with the values after it.
 
-- end with the exit code 0 when all is well, and another one when something is wrong;
-- start from a clean folder each time, so that one test does not change the next one.
+The values come in the order of your file.
 
-On Windows, it can be a `.bat` file: `--run .\test.bat`.
+**Your command must:**
 
-An empty value is left out. A value with a space becomes several words: to keep it in one piece, write it with quotes in your file, like
-`"light blue"`.
+- end with the exit code 0 when all is well, and another one if not;
+- start from a clean folder, so that one test does not change the next one.
 
-When a test fails, fewtests puts options back to their usual value, as long as the test still fails. In the end, only the options that matter are
-left. The line `to see it again` gives you the command to type. One bug can hide another: correct them, then run the tests again.
+**Good to know:**
+
+- On Windows, it can be a `.bat` file: `--run .\test.bat`.
+- An empty value is left out.
+- A value with a space becomes several words.
+- To keep it in one piece, write it with quotes, like `"light blue"`.
+
+**When a test fails**, fewtests looks for the options that matter.
+
+It puts the others back to their usual value, as long as the test still fails.
+
+The line `to see it again` gives you the command to type.
+
+One bug can hide another: correct them, then run the tests again.
 
 ## Mixes of 2, 3 or more?
 
-Start with 2: it is quick. Use 3 when your program must be solid, and 4 or more when a test takes only seconds. According to
-[NIST](https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software), the American institute of standards, software failures come
-from 1 to 6 variables together.
+- **Start with 2:** it is quick.
+- **Use 3** when your program must be solid.
+- **Use 4 or more** when a test takes only seconds.
 
-| On/off options | Every mix of 2 | Every mix of 3 | Every mix of 4 | Every mix of 5 |
+The number of tests, for on/off options:
+
+| Options | Mixes of 2 | Mixes of 3 | Mixes of 4 | Mixes of 5 |
 |---|---|---|---|---|
-| 10 | 6 tests | 12 tests | 24 tests | 56 tests |
+| 10 | 6 | 12 | 24 | 56 |
 | 20 | 8 | 18 | 39 | 126 |
 | 40 | 9 | 24 | 67 | 136 |
 | 66 | 10 | 30 | 67 | 136 |
 | 100 | 10 | 33 | 98 | 202 |
 
-A real case: in December 2026, a list of this kind met a problem in the development version of curl that needs 3 build options together. It was
-[reported](https://github.com/curl/curl/issues/24580), and the curl team changed the build the next day.
+**Why it works:** software failures come from 1 to 6 variables together.
+
+[NIST](https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software), the American institute of standards, says so.
+
+**A real case:** in December 2026, a list of this kind met a problem in curl.
+
+It was in the development version, and it needs 3 build options together.
+
+I [reported it](https://github.com/curl/curl/issues/24580), and the curl team changed the build the next day.
 
 ## Is every mix really there?
 
-Yes: fewtests counts all of them before it gives you the tests. The count is made by `check.py`, a separate program that shares no code with the
-rest. You can use it on any list of tests, even one that you changed by hand:
+Yes: fewtests counts all of them before it gives you the tests.
+
+The count is made by `check.py`, which shares no code with the rest.
+
+Use it on any list of tests, even one that you changed by hand:
 
 ```
 python check.py options.txt tests.csv --mix 3
 ```
 
-A known list for many options and big mixes can take minutes or hours to count. fewtests then says so, and relies on the full count that was made
-when the list was added.
+A big list that is already known can take minutes or hours to count.
 
-`python test_fewtests.py` tests fewtests itself, in about half a minute. GitHub does it on Windows, Linux and macOS, with Python 3.8, 3.11 and 3.15.
+fewtests then says so: the full count was made when the list was added.
+
+**And fewtests itself?** `python test_fewtests.py` tests it in half a minute.
+
+GitHub does it on Windows, Linux and macOS, with Python 3.8, 3.11 and 3.15.
 
 ## Limits
 
-- A bug that needs more options than the size of your mixes can be missed.
-- On/off options without `never` lines get the shortest lists, because they come from a public table of the best known ones. They are ready up to
-  484 options for mixes of 3, 200 for 4, 128 for 5 and 6, and 32 for 7. With more options, fewtests completes the list itself, which can take
-  minutes (5 minutes for 600 options and mixes of 3). For mixes of 2 there is no limit.
-- With 3 values or more, or with `never` lines, fewtests builds the list itself. No mix is missing, but the list is not always the shortest one. If
-  most of your options have many values, also look at [PICT](https://github.com/microsoft/pict) and
-  [CoverTable](https://github.com/walkframe/covertable). [This page](https://www.pairwise.org/efficiency.html) compares such tools.
-- Big mixes with many `never` lines take time: about 20 seconds for 66 options, 8 such lines and every mix of 4. `--effort 10` looks longer for
-  a shorter list.
+**A bug can be missed** if it needs more options than the size of your mixes.
 
-For on/off options and mixes of 2 to 6, the ready-made lists of fewtests are shorter than
-[those of NIST](https://math.nist.gov/coveringarrays/), or as short. The only exception is mixes of 6 with 62 to 64 options.
+**On/off options without `never` lines** get the shortest lists.
+
+They come from a public table of the best known ones, up to these sizes:
+
+| Mixes of | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|
+| Options | no limit | 484 | 200 | 128 | 128 | 32 |
+
+- With more options, fewtests completes the list itself.
+- This can take minutes: 5 minutes for 600 options and mixes of 3.
+
+**With 3 values or more, or with `never` lines**, fewtests builds the list.
+
+- No mix is missing, but the list is not always the shortest one.
+- `--effort 10` looks longer for a shorter list.
+- Big mixes with many `never` lines take time.
+- For example, 66 options, 8 such lines and mixes of 4 take 20 seconds.
+
+**Most of your options have many values?** Look at these tools too:
+
+- [PICT](https://github.com/microsoft/pict)
+- [CoverTable](https://github.com/walkframe/covertable)
+- [a page that compares such tools](https://www.pairwise.org/efficiency.html)
+
+**And the [lists of NIST](https://math.nist.gov/coveringarrays/)?** For on/off options and mixes of 2 to 6:
+
+- the ready-made lists of fewtests are shorter, or as short;
+- the only exception is mixes of 6 with 62 to 64 options.
 
 ## Where the lists come from
 
-Mathematicians call them covering arrays, and people compete to find shorter ones. Those in the folder `lists` come from the
-[public table](https://coveringarraytools.org/) kept by Christopher Smolen (doi:10.5281/zenodo.24168008). Many people found them: Christopher
-Smolen, Charles Colbourn, Gerzson Kéri, Pengfei Lian, Tianqi Tang, Bai XunDi and others. 23 of the 131 are mine, all for mixes of
-6 and 7. `lists/CREDITS.csv` names the authors of each list, and fewtests prints them with your tests.
+Mathematicians call them covering arrays.
 
-For mixes of 2, fewtests uses a formula of Kleitman and Spencer, and of Katona (1973): no shorter list can exist. The lists that fewtests builds
-itself use the method of Lei and Tai (1998). To find the options that cause a bug, it uses the method of Zeller and Hildebrandt (2002).
+People compete to find shorter ones, in a [public table](https://coveringarraytools.org/).
+
+Christopher Smolen keeps this table (doi:10.5281/zenodo.24168008).
+
+- 23 of the 131 lists are mine, all for mixes of 6 and 7.
+- Others come from Christopher Smolen, Charles Colbourn and Gerzson Kéri.
+- Others come from Pengfei Lian, Tianqi Tang, Bai XunDi and more people.
+- `lists/CREDITS.csv` names the authors of each list.
+- fewtests prints their names with your tests.
+
+**The methods:**
+
+- Mixes of 2: Kleitman and Spencer, and Katona (1973). No shorter list can exist.
+- Lists built by fewtests: Lei and Tai (1998).
+- Options that cause a bug: Zeller and Hildebrandt (2002).
 
 ## Licence
 
-The program is under the [MIT licence](LICENSE). The lists are under [CC BY 4.0](lists/LICENSE.txt): if you use one elsewhere, name its authors.
+- The program is under the [MIT licence](LICENSE).
+- The lists are under [CC BY 4.0](lists/LICENSE.txt).
+- If you use a list elsewhere, name its authors.
