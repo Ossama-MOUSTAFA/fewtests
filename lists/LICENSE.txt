@@ -1,0 +1,10 @@
+The files CA_*.txt in this folder are covering arrays. They are not covered by the MIT licence of the program.
+
+They come from "ca-tools: a maintained table of covering arrays, with checked arrays and the tools that verify them",
+Christopher Smolen, 2026, doi:10.5281/zenodo.24168008, https://coveringarraytools.org/ (commit fcd8230).
+
+They are under the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+CREDITS.csv names the authors of each file and how it was made. If you use a file, please name its authors.
+The files are the same as in the table, except CA_718_6_128_2.txt, which holds the first 128 columns of a wider one.

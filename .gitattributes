@@ -1,0 +1,2 @@
+# The lists are checked byte for byte: git must not touch the line endings.
+* -text

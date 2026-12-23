@@ -1,0 +1,18 @@
+# The options of demo.py, a small program that has two bugs. Each bug needs several options together.
+#
+#     python fewtests.py examples/demo.txt --run "python examples/demo.py"
+
+database: sqlite, mysql, postgres
+cache:    on, off
+https
+compress
+threads
+log:      short, full
+login:    on, off
+language: en, fr
+theme:    light, dark
+offline
+
+# These options cannot be used together.
+never:    offline=on, database!=sqlite
+never:    offline=on, https=on

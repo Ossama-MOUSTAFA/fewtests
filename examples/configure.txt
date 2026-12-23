@@ -1,0 +1,13 @@
+# Here the values are the words that a "configure" program expects. The first value can be empty: it changes nothing.
+#
+#     python fewtests.py examples/configure.txt --mix 2 --args
+
+ssl:      --with-openssl | --with-gnutls | --without-ssl
+http2:    | --with-nghttp2
+debug:    | --enable-debug
+threads:  | --disable-threads
+ipv6:     | --disable-ipv6
+zlib:     | --without-zlib
+folder:   --prefix=/tmp/try
+
+never:    ssl=--without-ssl | http2=--with-nghttp2
