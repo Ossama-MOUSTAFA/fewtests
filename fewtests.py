@@ -14,13 +14,13 @@ The options file has one option per line. The first value is the usual one:
     debug:    off, on
     never:    http2=on, ssl=none
 
-Needs Python 3.8 or later, and nothing else. The manual is README.md.
+Needs Python 3.8 or later, and nothing else. The manual is MANUAL.md.
 """
 import argparse, collections, csv, hashlib, io, itertools, json, math, random, subprocess, sys
 from pathlib import Path
 import check
 
-VERSION = '0.1'
+VERSION = '0.1.1'
 LISTS = Path(__file__).resolve().parent / 'lists'
 ones = getattr(int, 'bit_count', lambda x: bin(x).count('1'))
 
