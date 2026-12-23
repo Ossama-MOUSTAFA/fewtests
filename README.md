@@ -16,7 +16,8 @@ Options can also have 3 values or more, and you can name the values that cannot 
 
 ## Try it now
 
-You need Python 3.8 or later (tested with 3.12 to 3.15), and nothing else. It works without Internet and sends nothing.
+You need Python 3.8 or later, and nothing else. It works without Internet and sends nothing. It is tested on Windows, Linux and macOS, with
+Python 3.8, 3.11 and 3.15.
 
 Download [fewtests.zip](https://github.com/Ossama-MOUSTAFA/fewtests/releases/latest/download/fewtests.zip) and unzip it, or use git:
 
